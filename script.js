@@ -49,11 +49,13 @@ const reviewListEl = document.getElementById("review-list");
 function validateQuestions() {
     if (questions.length === 0)
         return false;
+    const seenIds = new Set();
     for (const q of questions) {
-        if (!q.text.trim() || q.options.length === 0 || !q.options.includes(q.correctAnswer) || questions.filter((item) => item.id === q.id).length > 1) {
+        if (!q.text.trim() || q.options.length === 0 || !q.options.includes(q.correctAnswer) || seenIds.has(q.id)) {
             console.error(`Invalid question data for question ID: ${q.id}`);
             return false;
         }
+        seenIds.add(q.id);
     }
     return true;
 }
@@ -155,7 +157,7 @@ function renderReviewList() {
         return;
     reviewListEl.textContent = "";
     for (const q of questions) {
-        const userAns = userAnswers[q.id];
+        const userAns = userAnswers[q.id] ?? "Not answered";
         const isCorrect = userAns === q.correctAnswer;
         const item = document.createElement("div");
         item.className = isCorrect ? "review-item correct" : "review-item incorrect";
@@ -172,7 +174,7 @@ function renderReviewList() {
     }
 }
 function submitQuiz() {
-    const unansweredCount = questions.filter((q) => !userAnswers[q.id]).length;
+    const unansweredCount = questions.filter((q) => userAnswers[q.id] === undefined).length;
     if (unansweredCount > 0) {
         if (errorMsgEl) {
             errorMsgEl.textContent = `Please answer all questions before submitting. (${unansweredCount} remaining)`;
