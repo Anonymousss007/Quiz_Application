@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# TypeScript build metadata and generated declarations/source maps
+*.tsbuildinfo
+*.d.ts
+*.js.map
+*.d.ts.map
