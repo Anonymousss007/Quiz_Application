@@ -1,4 +1,4 @@
-# My Quiz — TypeScript Web App
+# Quiz — TypeScript Web App
 
 A simple, responsive, single-question multiple-choice quiz web application built with **HTML**, **CSS**, and **strict-mode TypeScript** (zero `any`).
 
